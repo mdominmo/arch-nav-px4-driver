@@ -1,0 +1,9 @@
+target_system: 1
+
+topics:
+  vehicle_local_position:  /px4_1/fmu/out/vehicle_local_position
+  vehicle_global_position: /px4_1/fmu/out/vehicle_global_position
+  vehicle_status:          /px4_1/fmu/out/vehicle_status
+  trajectory_setpoint:     /px4_1/fmu/in/trajectory_setpoint
+  vehicle_command:         /px4_1/fmu/in/vehicle_command
+  offboard_control_mode:   /px4_1/fmu/in/offboard_control_mode
