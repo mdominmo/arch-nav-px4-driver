@@ -11,7 +11,7 @@ PX4 platform driver for the [arch-nav](https://github.com/mdominmo/arch-nav) nav
 
 ## What it does
 
-The driver is responsible for everything platform-specific:
+The driver is responsible for everything platform-specific, in this case:
 
 - **Telemetry** — subscribes to PX4 uORB topics (local position, global position, vehicle status) and pushes updates into `VehicleContext` so the kernel always has current vehicle state.
 - **Command dispatch** — implements `ICommandDispatcher` to translate kernel commands (arm, disarm, trajectory, land) into PX4 MAVLink commands and `TrajectorySetpoint` messages.
@@ -42,10 +42,6 @@ Px4PlatformDriver
       └── VehicleStatusListener         ──► VehicleContext::update(VehicleStatus)
 ```
 
-Two callback groups are required because the heartbeat timer must continue publishing while a trajectory or landing timer is also firing. A `SingleThreadedExecutor` would serialize these, breaking the offboard heartbeat during operations.
-
----
-
 ## Configuration
 
 The driver reads a YAML config file. If `driver_config_path` is left empty in `navigation_config.yaml`, the driver resolves the default at `config/px4_config.yaml` inside this package.
@@ -63,11 +59,6 @@ topics:
   vehicle_command:         /px4_1/fmu/in/vehicle_command
   offboard_control_mode:   /px4_1/fmu/in/offboard_control_mode
 ```
-
-> [!TIP]
-> For multi-vehicle setups, deploy one driver instance per vehicle with different `target_system` values and remapped topic namespaces.
-
----
 
 ## Usage
 
@@ -185,9 +176,3 @@ static MyDriverRegistration registration;
 ```
 
 The string `"my_driver"` must match the `driver:` field in `navigation_config.yaml`.
-
----
-
-## License
-
-Apache 2.0 — see [LICENSE](LICENSE).
